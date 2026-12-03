@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Day 7 - Docker Hub</title>
+</head>
+<body>
+
+<h1>Day 7: Docker Hub and Publishing Images</h1>
+
+<h2>Task 1: Explore Docker Hub</h2>
+
+<p><strong>1. What is Docker Hub?</strong></p>
+<p>Docker Hub is a cloud-based platform where developers store, share, and download Docker images. It allows developers to make their applications available to other people without sharing all the application source code.</p>
+
+<p><strong>2. What is a container registry?</strong></p>
+<p>A container registry is a storage platform used to store and manage container images. Developers can upload images to the registry and download them whenever they need to run an application.</p>
+
+<p><strong>3. How is Docker Hub similar to GitHub?</strong></p>
+<p>Docker Hub and GitHub both allow developers to share their work online. GitHub stores and manages source code, while Docker Hub stores and distributes Docker images. Both platforms make collaboration and sharing easier.</p>
+
+<p><strong>4. What is the difference between pushing and pulling an image?</strong></p>
+<p>Pushing means uploading a Docker image from a local computer to Docker Hub. Pulling means downloading an image from Docker Hub to a local computer.</p>
+
+<h2>Task 3: Log In to Docker Hub</h2>
+
+<p><strong>1. What does docker login do?</strong></p>
+<p>The <code>docker login</code> command authenticates a user with Docker Hub. It allows Docker to verify the user's account and provides permission to access repositories according to their access rights.</p>
+
+<p><strong>2. Where does Docker store authentication information?</strong></p>
+<p>Docker stores authentication information in its configuration directory, usually in the <code>~/.docker/config.json</code> file on Linux. If a credential helper is configured, the credentials are stored using that helper instead. Authentication information should always be protected.</p>
+
+<p><strong>3. Why should you never share your Docker Hub credentials?</strong></p>
+<p>Docker Hub credentials protect access to an account and its repositories. Sharing passwords or access tokens can allow unauthorized people to access the account, upload malicious images, or modify published images.</p>
+
+<h2>Task 5: Understand Docker Image Naming</h2>
+
+<p>Docker images commonly follow this naming format:</p>
+
+<p><code>username/image-name:tag</code></p>
+
+<p><strong>1. What does each part represent?</strong></p>
+<ul>
+    <li><strong>Username:</strong> Identifies the Docker Hub account or organization that owns the repository.</li>
+    <li><strong>Image name:</strong> Identifies the application or image stored in the repository.</li>
+    <li><strong>Tag:</strong> Identifies a particular version or label of the image.</li>
+</ul>
+
+<p><strong>2. What is an image tag?</strong></p>
+<p>An image tag is a label used to identify a particular version of a Docker image. Examples include <code>latest</code>, <code>v1.0</code>, and <code>v2.0</code>.</p>
+
+<p><strong>3. What happens when you do not specify a tag?</strong></p>
+<p>Docker uses the <code>latest</code> tag by default when no tag is specified. However, this does not necessarily mean that the image is the newest version available.</p>
+
+<p><strong>4. Why might developers use version numbers instead of always using latest?</strong></p>
+<p>Version numbers help developers identify and manage different releases of an application. They also make it easier to deploy a specific version, test changes, and return to an earlier version if a problem occurs.</p>
+
+<h2>Task 6: Build Your Image for Docker Hub</h2>
+
+<p><strong>1. What does -t do?</strong></p>
+<p>The <code>-t</code> option assigns a name and tag to a Docker image during the build process. It makes the image easier to identify, manage, and publish.</p>
+
+<p><strong>2. Why must your Docker Hub username be part of the image name?</strong></p>
+<p>The username identifies the Docker Hub account where the image will be published. It ensures that the image is associated with the correct repository owner.</p>
+
+<p><strong>3. What happens if you use the wrong username?</strong></p>
+<p>Docker may attempt to push the image to a repository under the wrong account. If the user does not have permission to publish there, the push will fail.</p>
+
+<h2>Task 7: Push Your Image to Docker Hub</h2>
+
+<p><strong>1. What are Docker image layers?</strong></p>
+<p>Docker image layers are individual parts that make up a Docker image. Each layer represents changes introduced during the image build process, such as installing software or adding application files.</p>
+
+<p><strong>2. Why does Docker upload images in layers?</strong></p>
+<p>Uploading images in layers makes image distribution more efficient. Docker can reuse layers that already exist on the registry instead of uploading the entire image again.</p>
+
+<p><strong>3. What happens when you push an updated image?</strong></p>
+<p>Docker uploads any new or changed layers and updates the repository tag to point to the newly published image. Previously published image content can still be referenced by its digest.</p>
+
+<p><strong>4. Why might a second push be faster?</strong></p>
+<p>A second push may be faster because Docker checks which layers are already available in Docker Hub. It only needs to upload layers that are missing from the registry.</p>
+
+<h2>Task 8: Verify Your Published Image</h2>
+
+<p><strong>1. What tags are available?</strong></p>
+<p>Tags are labels assigned to published image versions. For this practical, the expected tags are <code>latest</code> and <code>v1.0</code>, once both have been pushed successfully.</p>
+
+<p><strong>2. When was the image last pushed?</strong></p>
+<p>The last-pushed date indicates when an image or tag was most recently uploaded to Docker Hub. This information can be checked in the repository details.</p>
+
+<p><strong>3. Can another person access and pull your image?</strong></p>
+<p>Yes, if the repository is public, other users can pull the image using its full image name. Private repositories require appropriate access permissions.</p>
+
+<p><strong>4. Is your repository public or private?</strong></p>
+<p>A public repository allows other people to access and download its images. A private repository restricts access to authorized users. The repository visibility can be checked in Docker Hub.</p>
+
+<h2>Task 9: Pull Your Image from Docker Hub</h2>
+
+<p><strong>What is the difference between docker pull and docker push?</strong></p>
+<p><code>docker push</code> uploads an image from a local computer to Docker Hub, while <code>docker pull</code> downloads an image from Docker Hub to a local computer. Both commands help developers share and distribute container images.</p>
+
+<h2>Task 10: Version Your Image</h2>
+
+<p><strong>1. Does docker tag create a completely new image?</strong></p>
+<p>No. The <code>docker tag</code> command creates another name or reference for an existing image. It does not independently rebuild or duplicate all the image data.</p>
+
+<p><strong>2. What is the difference between latest and v1.0?</strong></p>
+<p><code>latest</code> is a commonly used tag that points to an image selected as the default release. <code>v1.0</code> identifies a specific version of the application. The latest tag does not automatically update when a new image is built; it must be assigned or pushed to a new image.</p>
+
+<p><strong>3. Why is versioning useful when deploying applications?</strong></p>
+<p>Versioning helps developers control which application release is deployed. It makes testing, troubleshooting, updates, and rollback to a previous version easier.</p>
+
+<h2>Task 11: Use Your Docker Hub Image with Compose</h2>
+
+<p><strong>1. What is the difference between build: and image: in Docker Compose?</strong></p>
+<p><code>build:</code> instructs Docker Compose to build an image using a Dockerfile and the specified build context. <code>image:</code> specifies the image that Compose should use, either by retrieving it from a registry or using an available local image.</p>
+
+<p><strong>2. Does the person deploying this application need your Python source code or Dockerfile?</strong></p>
+<p>No. If the application image has already been published to Docker Hub, another person can pull and run it without receiving the original Python source code or Dockerfile. However, they still need the necessary deployment configuration, environment variables, database service, and other dependencies.</p>
+
+<h2>Task 12: Debug Like an Engineer</h2>
+
+<p><strong>1. Image not found on Docker Hub</strong></p>
+<p>This can happen when the repository name, username, or image tag is incorrect. The solution is to verify the image name and tag before pulling or pushing.</p>
+
+<p><strong>2. Authentication failure</strong></p>
+<p>This may occur when the user is not logged in or has invalid credentials. The solution is to authenticate again using <code>docker login</code> and valid credentials or an access token.</p>
+
+<p><strong>3. Incorrect image name or tag</strong></p>
+<p>An incorrect image name or tag prevents Docker from locating the intended image. The solution is to check the image name using <code>docker images</code> and confirm the available tags in Docker Hub.</p>
+
+<p><strong>4. Application container keeps restarting</strong></p>
+<p>This may be caused by an application error, missing environment variables, or an incorrect startup command. The solution is to check the container logs using <code>docker compose logs</code> and correct the identified problem.</p>
+
+<p><strong>5. Application cannot connect to MySQL</strong></p>
+<p>This may happen when the database service is unavailable or the connection settings are incorrect. The solution is to check the database service, environment variables, network configuration, and application logs. The application should use the Compose service name as the database hostname.</p>
+
+<h2>Conclusion</h2>
+
+<p>Docker Hub provides a convenient way to store and distribute Docker images. By building, tagging, pushing, and pulling images, developers can make applications available for deployment on different machines. Image versioning also helps manage releases and maintain consistency during application deployment.</p>
+
+</body>
+</html>
